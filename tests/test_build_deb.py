@@ -27,8 +27,6 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "build_deb.sh"
-XFAIL = pytest.mark.xfail(strict=True,
-                          reason="build_deb.sh has no build counter yet")
 
 
 def _code() -> str:
@@ -44,7 +42,6 @@ def _fpm_call() -> str:
     return match.group(0)
 
 
-@XFAIL
 def test_the_counter_file_is_tracked() -> None:
     """Seeded at 0 so the first counted build is -1; committed with
     each build, as skol's are."""
@@ -56,7 +53,6 @@ def test_the_counter_file_is_tracked() -> None:
     assert tracked.returncode == 0
 
 
-@XFAIL
 def test_the_counter_is_read_incremented_and_written() -> None:
     code = _code()
     assert re.search(r'BUILD_NUMBER_FILE="\.build-number"', code)
@@ -66,14 +62,12 @@ def test_the_counter_is_read_incremented_and_written() -> None:
                      code)
 
 
-@XFAIL
 def test_the_deb_version_carries_the_revision() -> None:
     assert re.search(r'DEB_VERSION="\$\{VERSION\}-\$\{BUILD_NUMBER\}"',
                      _code())
     assert re.search(r'--version\s+"\$DEB_VERSION"', _fpm_call())
 
 
-@XFAIL
 def test_the_deb_file_is_named_by_the_deb_version() -> None:
     assert re.search(
         r'DEB="deb_dist/\$\{PACKAGE\}_\$\{DEB_VERSION\}_all\.deb"',
@@ -87,7 +81,6 @@ def test_the_wheel_keeps_the_pyproject_version() -> None:
         _code())
 
 
-@XFAIL
 def test_the_counter_is_bumped_only_after_the_clean_tree_check() -> None:
     """A refused build (uncommitted code) must not use up a number."""
     code = _code()
