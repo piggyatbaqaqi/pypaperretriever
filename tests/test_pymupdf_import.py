@@ -10,9 +10,6 @@ import sys
 
 import pytest
 
-_todo = pytest.mark.xfail(strict=True,
-                          reason='import fitz -> import pymupdf: fix follows')
-
 
 def _stdout_of_import(module: str) -> str:
     result = subprocess.run([sys.executable, '-c', f'import {module}'],
@@ -20,7 +17,6 @@ def _stdout_of_import(module: str) -> str:
     return result.stdout
 
 
-@_todo
 @pytest.mark.parametrize('module', [
     'pypaperretriever',
     'pypaperretriever.paper_retriever',

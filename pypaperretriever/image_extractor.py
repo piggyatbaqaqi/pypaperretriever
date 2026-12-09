@@ -7,7 +7,7 @@ import json
 import os
 
 import cv2
-import fitz as pymupdf
+import pymupdf
 import numpy as np
 from PIL import Image, ImageOps
 from pdf2image import convert_from_path
