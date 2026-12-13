@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pypaperretriever"
-version = "1.0.1.post8"
+version = "1.0.1.post9"
 description = "A tool to retrieve and process academic papers"
 readme = "README.md"
 requires-python = ">=3.8"
@@ -35,7 +35,7 @@ dependencies = [
   "biopython>=1.83,<2.0",
   "lxml>=5.2.0",
   "requests>=2.31.0,<3.0",
-  "PyMuPDF>=1.24.3,<2.0",
+  "PyMuPDF>=1.28,<3",
   "pdf2image>=1.17.0,<2.0",
   "beautifulsoup4>=4.12.3,<5.0",
   "opencv-python>=4.11.0.86,<5.0"
