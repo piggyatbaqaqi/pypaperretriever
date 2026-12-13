@@ -1,5 +1,4 @@
-"""The PyMuPDF requirement is >=1.28,<3: skol moves to 2.2 (E6-1a-5)
-while 1.28 installs keep working."""
+"""The PyMuPDF requirement is >=2.2,<3: skol moves to 2.2 (E6-1a-5)."""
 
 import tomllib
 from pathlib import Path
@@ -22,10 +21,13 @@ def _pyproject() -> SpecifierSet:
     return _pymupdf(deps)
 
 
+_PENDING = pytest.mark.xfail(strict=True, reason='PyMuPDF still >=1.28')
+
+
 @pytest.mark.parametrize('version, allowed', [
     ('1.27.2', False),
-    ('1.28.0', True), ('1.28.2', True),
-    ('2.2', True),
+    pytest.param('1.28.2', False, marks=_PENDING),
+    ('2.2', True), ('2.2.1', True),
     ('3.0', False)])
 def test_pyproject_pymupdf_range(version: str, allowed: bool) -> None:
     assert _pyproject().contains(version) is allowed
