@@ -21,12 +21,9 @@ def _pyproject() -> SpecifierSet:
     return _pymupdf(deps)
 
 
-_PENDING = pytest.mark.xfail(strict=True, reason='PyMuPDF still >=1.28')
-
-
 @pytest.mark.parametrize('version, allowed', [
     ('1.27.2', False),
-    pytest.param('1.28.2', False, marks=_PENDING),
+    ('1.28.2', False),
     ('2.2', True), ('2.2.1', True),
     ('3.0', False)])
 def test_pyproject_pymupdf_range(version: str, allowed: bool) -> None:
